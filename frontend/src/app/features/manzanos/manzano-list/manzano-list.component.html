@@ -1,0 +1,73 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1>
+          Manzanos de: <small>{{ urbanizacion?.name || 'Cargando...' }}</small>
+        </h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/urbanizaciones">Urbanizaciones</a></li>
+          <li class="breadcrumb-item active">Manzanos</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Listado de Manzanos</h3>
+        <div class="card-tools">
+          <a [routerLink]="['/manzanos/nuevo', urbanizacionId]" class="btn btn-success">
+            <i class="fas fa-plus mr-1"></i> Añadir Manzano
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div *ngIf="isLoading" class="text-center p-5">
+          <i class="fas fa-spinner fa-spin fa-2x"></i>
+          <p class="mt-2">Cargando manzanos...</p>
+        </div>
+
+        <table *ngIf="!isLoading && manzanos.length > 0" class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th class="text-center">Lotes (Cache)</th>
+              <th class="text-center" style="width: 150px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let manzano of manzanos">
+              <td><strong>{{ manzano.code }}</strong></td>
+              <td class="text-center align-middle">
+                <span class="badge badge-info">{{ manzano.lot_count_cache || 0 }}</span>
+              </td>
+              <td class="text-center align-middle">
+                <div class="btn-group">
+                  <a [routerLink]="['/manzanos/editar', manzano.id]" class="btn btn-sm btn-warning" title="Editar">
+                    <i class="fas fa-pencil-alt"></i>
+                  </a>
+                  <button class="btn btn-sm btn-danger" (click)="eliminar(manzano.id)" title="Eliminar">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                  <a href="#" class="btn btn-sm btn-primary" title="Ver Lotes">
+                    <i class="fas fa-th-large"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!isLoading && manzanos.length === 0" class="text-center alert alert-light mt-3">
+          No se encontraron manzanos para esta urbanización.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

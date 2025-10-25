@@ -1,0 +1,84 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1>{{ esModoEdicion ? 'Editar Proyecto' : 'Nuevo Proyecto Inmobiliario' }}</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/urbanizaciones">Urbanizaciones</a></li>
+          <li class="breadcrumb-item active">{{ esModoEdicion ? 'Editar' : 'Nuevo' }}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+
+    <div *ngIf="isLoading" class="text-center p-5">
+      <i class="fas fa-spinner fa-spin fa-2x"></i>
+      <p class="mt-2">Cargando datos del proyecto...</p>
+    </div>
+
+    <div class="card card-primary" *ngIf="!isLoading">
+      <div class="card-header">
+        <h3 class="card-title">Información del Proyecto</h3>
+      </div>
+
+      <form [formGroup]="urbanizacionForm" (ngSubmit)="onSubmit()">
+        <div class="card-body">
+
+          <div class="form-group">
+            <label for="name">Nombre del Proyecto</label>
+            <input type="text" id="name" formControlName="name" class="form-control"
+                   [ngClass]="{ 'is-invalid': urbanizacionForm.get('name')?.touched && urbanizacionForm.get('name')?.invalid }">
+            <div *ngIf="urbanizacionForm.get('name')?.touched && urbanizacionForm.get('name')?.errors?.['required']" class="invalid-feedback">
+              El nombre es requerido.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="developer_id">Desarrollador</label>
+            <select id="developer_id" formControlName="developer_id" class="form-control"
+                    [ngClass]="{ 'is-invalid': urbanizacionForm.get('developer_id')?.touched && urbanizacionForm.get('developer_id')?.invalid }">
+              <option [ngValue]="null" disabled>Selecciona un desarrollador</option>
+              <option *ngFor="let dev of desarrolladores" [ngValue]="dev.id">{{ dev.name }}</option>
+            </select>
+            <div *ngIf="urbanizacionForm.get('developer_id')?.touched && urbanizacionForm.get('developer_id')?.errors?.['required']" class="invalid-feedback">
+              Debes seleccionar un desarrollador.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Descripción</label>
+            <textarea id="description" formControlName="description" class="form-control" rows="4"
+                      [ngClass]="{ 'is-invalid': urbanizacionForm.get('description')?.touched && urbanizacionForm.get('description')?.invalid }"></textarea>
+            <div *ngIf="urbanizacionForm.get('description')?.touched && urbanizacionForm.get('description')?.errors?.['required']" class="invalid-feedback">
+              La descripción es requerida.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Estado</label>
+            <select id="status" formControlName="status" class="form-control">
+              <option value="available">Disponible</option>
+              <option value="sold">Vendido</option>
+              <option value="coming_soon">Próximamente</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <button type="submit" class="btn btn-primary" [disabled]="urbanizacionForm.invalid">
+            <i class="fas fa-save mr-1"></i>
+            {{ esModoEdicion ? 'Actualizar Proyecto' : 'Guardar Proyecto' }}
+          </button>
+          <a routerLink="/urbanizaciones" class="btn btn-secondary ml-2">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

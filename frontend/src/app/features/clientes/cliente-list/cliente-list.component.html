@@ -1,0 +1,73 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <h1>Gestión de Clientes</h1>
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+      <li class="breadcrumb-item active">Clientes</li>
+    </ol>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Listado de Clientes</h3>
+        <div class="card-tools">
+          <a routerLink="/clientes/nuevo" class="btn btn-success">
+            <i class="fas fa-plus mr-1"></i> Añadir Cliente
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Buscar por nombre, documento o email..."
+                   (input)="filtrarClientes($event)">
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="text-center p-5">
+          <i class="fas fa-spinner fa-spin fa-2x"></i>
+        </div>
+
+        <table *ngIf="!isLoading && clientesFiltrados.length > 0" class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Nombre Completo</th>
+              <th>Documento</th>
+              <th>Contacto</th>
+              <th class="text-center" style="width: 120px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cliente of clientesFiltrados">
+              <td><strong>{{ cliente.name }}</strong></td>
+              <td>{{ cliente.document_type || '' }} {{ cliente.document_number || 'N/A' }}</td>
+              <td>
+                <div class="d-flex flex-column">
+                  <small *ngIf="cliente.phone"><i class="fas fa-phone mr-2"></i>{{ cliente.phone }}</small>
+                  <small *ngIf="cliente.email"><i class="fas fa-envelope mr-2"></i>{{ cliente.email }}</small>
+                </div>
+              </td>
+              <td class="text-center align-middle">
+                <div class="btn-group">
+                  <a [routerLink]="['/clientes/editar', cliente.id]" class="btn btn-sm btn-warning" title="Editar">
+                    <i class="fas fa-pencil-alt"></i>
+                  </a>
+                  <button class="btn btn-sm btn-danger" (click)="eliminar(cliente.id)" title="Eliminar">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!isLoading && clientesFiltrados.length === 0" class="text-center alert alert-light mt-3">
+          No se encontraron clientes.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

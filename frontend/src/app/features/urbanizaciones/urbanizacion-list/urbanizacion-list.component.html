@@ -1,0 +1,98 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1>Proyectos Inmobiliarios</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+          <li class="breadcrumb-item active">Urbanizaciones</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Listado de Proyectos</h3>
+        <div class="card-tools">
+          <a routerLink="/urbanizaciones/nuevo" class="btn btn-success">
+            <i class="fas fa-plus mr-1"></i> Añadir Nuevo
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Buscar por nombre..."
+              (input)="filtrarUrbanizaciones($event)">
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="text-center p-5">
+          <i class="fas fa-spinner fa-spin fa-2x"></i>
+          <p class="mt-2">Cargando datos...</p>
+        </div>
+
+        <table *ngIf="!isLoading" class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Proyecto / Desarrollador</th>
+              <th class="text-center">Manzanos</th>
+              <th class="text-center">Lotes</th>
+              <th class="text-center">Estado</th>
+              <th class="text-center" style="width: 150px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let urb of urbanizacionesFiltradas">
+              <td>
+                <strong>{{ urb.name }}</strong><br>
+                <small class="text-muted">{{ urb.desarrollador?.name || 'N/A' }}</small>
+              </td>
+              <td class="text-center align-middle">
+                <span class="badge badge-info">{{ urb.manzanos_count }}</span>
+              </td>
+              <td class="text-center align-middle">
+                <span class="badge badge-secondary">{{ urb.lotes_count || 0 }}</span>
+              </td>
+              <td class="text-center align-middle">
+                <span class="badge" [ngClass]="{
+                  'badge-success': urb.status === 'available',
+                  'badge-danger': urb.status === 'sold',
+                  'badge-warning': urb.status === 'coming_soon'
+                }">{{ urb.status | titlecase }}</span>
+              </td>
+              <td class="text-center align-middle">
+                <div class="btn-group">
+                  <a [routerLink]="['/urbanizaciones/editar', urb.id]" class="btn btn-sm btn-warning" title="Editar">
+                    <i class="fas fa-pencil-alt"></i>
+                  </a>
+                  <button class="btn btn-sm btn-danger" (click)="eliminar(urb.id)" title="Eliminar">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                  <a [routerLink]="['/urbanizaciones', urb.id, 'manzanos']" class="btn btn-sm btn-primary" title="Ver Manzanos">
+                    <i class="fas fa-th"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!isLoading && urbanizacionesFiltradas.length === 0" class="text-center alert alert-light mt-3">
+          No se encontraron registros.
+        </div>
+      </div>
+      <div class="card-footer clearfix">
+        </div>
+    </div>
+  </div>
+</section>

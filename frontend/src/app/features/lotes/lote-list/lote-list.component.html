@@ -1,0 +1,77 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1>Lotes del Manzano: <small>{{ manzano?.code || 'Cargando...' }}</small></h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/urbanizaciones">Urbanizaciones</a></li>
+          <li class="breadcrumb-item"><a [routerLink]="['/urbanizaciones', manzano?.urbanization_id, 'manzanos']">Manzanos</a></li>
+          <li class="breadcrumb-item active">Lotes</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Listado de Lotes</h3>
+        <div class="card-tools">
+          <a [routerLink]="['/lotes/nuevo', manzanoId]" class="btn btn-success">
+            <i class="fas fa-plus mr-1"></i> Añadir Lote
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div *ngIf="isLoading" class="text-center p-5">
+          <i class="fas fa-spinner fa-spin fa-2x"></i>
+        </div>
+
+        <table *ngIf="!isLoading && lotes.length > 0" class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th># Lote</th>
+              <th class="text-center">Área (m²)</th>
+              <th class="text-center">Precio ($)</th>
+              <th class="text-center">Estado</th>
+              <th class="text-center" style="width: 120px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let lote of lotes">
+              <td><strong>{{ lote.lot_number }}</strong></td>
+              <td class="text-center align-middle">{{ lote.area_m2 }}</td>
+              <td class="text-center align-middle">{{ lote.price | number:'1.2-2' }}</td>
+              <td class="text-center align-middle">
+                <span class="badge" [ngClass]="{
+                  'badge-success': lote.status === 'available',
+                  'badge-info': lote.status === 'reserved',
+                  'badge-danger': lote.status === 'sold',
+                  'badge-secondary': lote.status === 'cancelled'
+                }">{{ lote.status | titlecase }}</span>
+              </td>
+              <td class="text-center align-middle">
+                <div class="btn-group">
+                  <a [routerLink]="['/lotes/editar', lote.id]" class="btn btn-sm btn-warning" title="Editar">
+                    <i class="fas fa-pencil-alt"></i>
+                  </a>
+                  <button class="btn btn-sm btn-danger" (click)="eliminar(lote.id)" title="Eliminar">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!isLoading && lotes.length === 0" class="text-center alert alert-light mt-3">
+          No se encontraron lotes para este manzano.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

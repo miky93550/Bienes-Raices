@@ -1,0 +1,61 @@
+<section class="content-header">
+  <div class="container-fluid">
+    <h1>{{ esModoEdicion ? 'Editar Lote' : 'Nuevo Lote' }}</h1>
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a [routerLink]="['/urbanizaciones']">Urbanizaciones</a></li>
+      <li class="breadcrumb-item"><a [routerLink]="['/urbanizaciones', urbanizacionId, 'manzanos']">Manzanos</a></li>
+      <li class="breadcrumb-item"><a [routerLink]="['/manzanos', manzanoId, 'lotes']">Lotes</a></li>
+      <li class="breadcrumb-item active">{{ esModoEdicion ? 'Editar' : 'Nuevo' }}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div *ngIf="isLoading" class="text-center p-5"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
+    <div class="card card-primary" *ngIf="!isLoading">
+      <div class="card-header"><h3 class="card-title">Información del Lote</h3></div>
+      <form [formGroup]="loteForm" (ngSubmit)="onSubmit()">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label for="lot_number">Número de Lote</label>
+              <input type="text" id="lot_number" formControlName="lot_number" class="form-control" [ngClass]="{ 'is-invalid': loteForm.get('lot_number')?.touched && loteForm.get('lot_number')?.invalid }">
+            </div>
+            <div class="col-md-6 form-group">
+              <label for="area_m2">Área (m²)</label>
+              <input type="number" id="area_m2" formControlName="area_m2" class="form-control">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label for="price_base">Precio Base ($)</label>
+              <input type="number" id="price_base" formControlName="price_base" class="form-control">
+            </div>
+            <div class="col-md-4 form-group">
+              <label for="price">Precio de Venta ($)</label>
+              <input type="number" id="price" formControlName="price" class="form-control">
+            </div>
+            <div class="col-md-4 form-group">
+              <label for="status">Estado</label>
+              <select id="status" formControlName="status" class="form-control">
+                <option value="available">Disponible</option>
+                <option value="reserved">Reservado</option>
+                <option value="sold">Vendido</option>
+                <option value="cancelled">Anulado</option>
+              </select>
+            </div>
+          </div>
+          <input type="hidden" formControlName="block_id">
+          <input type="hidden" formControlName="urbanization_id">
+        </div>
+        <div class="card-footer">
+          <button type="submit" class="btn btn-primary" [disabled]="loteForm.invalid">
+            <i class="fas fa-save mr-1"></i> Guardar
+          </button>
+          <a [routerLink]="['/manzanos', manzanoId, 'lotes']" class="btn btn-secondary ml-2">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
