@@ -1,0 +1,23 @@
+# Archivos y carpetas generales
+/.idea
+/.vscode
+*.log
+
+# Backend (Laravel)
+/backend/vendor/
+/backend/node_modules/
+/backend/.env
+/backend/storage/*.key
+/backend/public/storage
+/backend/public/hot
+/backend/bootstrap/cache/*.php
+
+# Frontend (Angular)
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/coverage/
+*.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
